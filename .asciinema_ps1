@@ -4,5 +4,5 @@ source ${HOME}/.bash_formatting
 export PROMPT_COMMAND=generatePS1
 
 function generatePS1() {
-    PS1="${BOLD}${FG_BLACK}\$${RESET_FORMAT} "
+    PS1="${BOLD}${FG_BLACK}❭${RESET_FORMAT} "
 }

@@ -41,6 +41,12 @@ ehthumbs.db
 Icon?
 Thumbs.db
 
+## EDITOR FILES
+#########################################
+
+opencode.json
+opencode.jsonc
+
 ## VAGRANT
 ########################################
 
@@ -53,13 +59,15 @@ Thumbs.db
 *.css.map
 *.js.map
 
-## FILES TO NEVER EXCLUDE
-########################################
-
-!.gitigore
-
 ## FORGE CLI
 ########################################
 
 .env.forge.*
 forge.yml
+
+## FILES TO NEVER EXCLUDE
+########################################
+
+!.gitigore
+!.gitkeep
+
