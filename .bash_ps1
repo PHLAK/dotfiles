@@ -50,15 +50,19 @@ function generatePS1() {
 }
 
 function user() {
-    [[ "${USER}" == "root" ]] && echo -n "${BOLD}${FG_RED}\u" || echo -n "${BOLD}${FG_GREEN}\u"
+    case "${USER}" in
+        "root")  echo -n "${BOLD}${FG_RED}\u" ;;
+        "agent") echo -n "${BOLD}${FG_MAGENTA}\u" ;;
+        *)       echo -n "${BOLD}${FG_GREEN}\u" ;;
+    esac
 
-    echo ${RESET_FORMAT}
+    echo -n ${RESET_FORMAT}
 }
 
 function host() {
     [[ -n "${SSH_CLIENT}" ]] && echo -n "${BOLD}${FG_RED}\h" || echo -n "${BOLD}${FG_BLUE}\h"
 
-    echo ${RESET_FORMAT}
+    echo -n ${RESET_FORMAT}
 }
 
 function dockerIndicator() {
@@ -73,7 +77,7 @@ function dockerIndicator() {
             echo -n "${FG_CYAN}⬡"
         fi
 
-        echo "${RESET_FORMAT}"
+        echo -n "${RESET_FORMAT}"
     fi
 }
 
@@ -84,7 +88,7 @@ function workingDirectory() {
         echo -n "${FG_MAGENTA}$(dirs)"
     fi
 
-    echo "${RESET_FORMAT}"
+    echo -n "${RESET_FORMAT}"
 }
 
 function timestamp() {
